@@ -1,1 +1,1 @@
-window.QUEST_CONFIG={game:"12che1",firebase:null};
+window.QUEST_CONFIG={game:"12che1",firebase:{apiKey:"AIzaSyCZvINz4OrxAx6W1Qd1OeKRPQslfe9rMvY",authDomain:"che-quest.firebaseapp.com",projectId:"che-quest",storageBucket:"che-quest.firebasestorage.app",messagingSenderId:"369787491038",appId:"1:369787491038:web:db643921fa5572dae1e84f"}};
