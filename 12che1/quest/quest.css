@@ -1,7 +1,7 @@
 :root{
   --night:#121838;--win:#1E2A6B;--win2:#26368A;--edge:#F4F1FF;--edge2:#8E9BE8;
   --text:#F4F1FF;--dim:#B3BBEE;--gold:#FFD23F;--hp:#EF3E5C;--hp2:#8E1F36;--xp:#47D8FF;--gp:#FFB13B;--mint:#5BE39A;
-  --pix:"Press Start 2P","Courier New",monospace;--ui:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --pix:"Press Start 2P","Courier New",monospace;--ui:"Inter","Segoe UI",system-ui,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -175,3 +175,5 @@ input,textarea,select{font:inherit;color:var(--text);background:#0E1440;border:2
 .rv.no .mark{color:#FF9CAB}
 .rv p{margin:4px 0}
 .score{font-family:var(--pix);font-size:20px;color:var(--gold);margin:6px 0 12px}
+
+sub,sup{font-size:.75em;line-height:0}sub{vertical-align:-.25em}
