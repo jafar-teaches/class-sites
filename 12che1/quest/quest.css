@@ -190,3 +190,4 @@ body{font-feature-settings:"cv05" 1,"cv08" 1}
 .cos .nm{font-weight:700;font-size:15px;line-height:1.2}
 .cos .hint{font-size:13px}
 .buff{font-family:var(--pix);font-size:9px;background:var(--mint);color:#0D3A22;padding:2px 4px;border-radius:3px;vertical-align:1px}
+.nw{white-space:nowrap}
