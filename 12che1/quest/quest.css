@@ -180,3 +180,13 @@ sub,sup{font-size:.75em;line-height:0}sub{vertical-align:-.25em}
 
 .qtext p,.qstem p{margin:0 0 10px}.qstem{font-weight:600}.eqn{white-space:nowrap;overflow-x:auto;text-align:center;margin:4px 0 14px;padding:8px 4px;background:rgba(0,0,0,.22);border-radius:6px}.eqgap{display:inline-block;width:2.5em}.eqo{white-space:nowrap}.qopt>span:last-child{min-width:0;overflow-x:auto}
 body{font-feature-settings:"cv05" 1,"cv08" 1}
+
+.shoph{grid-column:1/-1;margin:6px 0 0;font-family:var(--pix);font-size:11px;color:var(--gold);letter-spacing:1px}
+.item.wide{grid-column:1/-1}.item.active{border-color:var(--mint)}
+.cosgrid{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.cos{border:3px solid var(--edge2);border-radius:6px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:rgba(10,14,40,.5)}
+.cos.on{border-color:var(--gold)}
+.cos canvas{width:48px;height:60px;image-rendering:pixelated;background:#0B1030;border-radius:4px}
+.cos .nm{font-weight:700;font-size:15px;line-height:1.2}
+.cos .hint{font-size:13px}
+.buff{font-family:var(--pix);font-size:9px;background:var(--mint);color:#0D3A22;padding:2px 4px;border-radius:3px;vertical-align:1px}
