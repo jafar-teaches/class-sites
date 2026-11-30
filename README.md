@@ -10,5 +10,5 @@ Class pages for Year 8 Science, Year 9 Science and VCE Chemistry.
 - `9sci/transfer/` · Year 9 Science: Energy transfer lessons
 - `11che2/` · Year 11 Chemistry class hub
 - `11che2/exam-revision/` · Unit 2 exam revision
-- `12che/quest/` · Year 12 Chemistry quest game (student page; teacher board in `board/`)
+- `12che1/quest/` · Year 12 Chemistry (12CHE1) quest game (student page; teacher board in `board/`)
 - `portfolio/8scic/` · Portfolio copy of the Year 8 hub for job applications (OneNote link removed, date frozen on 12 Nov)

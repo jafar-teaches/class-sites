@@ -1,1 +1,0 @@
-window.QUEST_CONFIG={game:"12che",firebase:null};
