@@ -191,3 +191,27 @@ body{font-feature-settings:"cv05" 1,"cv08" 1}
 .cos .hint{font-size:13px}
 .buff{font-family:var(--pix);font-size:9px;background:var(--mint);color:#0D3A22;padding:2px 4px;border-radius:3px;vertical-align:1px}
 .nw{white-space:nowrap}
+
+.hero{position:relative}
+.float.big{position:fixed;right:auto;font-size:20px;line-height:1.4;text-align:center;color:var(--xp);background:rgba(18,24,56,.95);border:3px solid var(--gold);border-radius:6px;padding:8px 12px;animation:up 2.6s ease forwards;z-index:60;white-space:nowrap}
+.float.big small{font-size:14px;color:var(--gold)}
+.rwd{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 45%,rgba(255,210,63,.3),rgba(18,24,56,.94) 60%);animation:fade .25s;overflow:hidden}
+.rwd.out{animation:lvout .3s forwards}
+.rwd-coins i{position:absolute;top:-30px;animation-name:coinfall;animation-timing-function:linear;animation-iteration-count:2}
+.rwd-coins svg{width:22px;height:22px}
+@keyframes coinfall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(540deg)}}
+.rwd-box{position:relative;width:min(440px,100%);background:#1A2260;border:4px solid var(--gold);border-radius:8px;box-shadow:0 0 0 4px #121838,0 12px 0 #121838;padding:22px 22px 20px;text-align:center;animation:rwdpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes rwdpop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.rwd-word{font-family:var(--pix);font-size:26px;color:var(--gold);text-shadow:3px 3px 0 #7A4E00;margin-bottom:10px}
+.rwd-box canvas{width:96px;height:120px;image-rendering:pixelated;animation:rwdbob .6s steps(2,end) infinite alternate}
+@keyframes rwdbob{to{transform:translateY(-6px)}}
+.rwd-nums{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:12px 0 6px;font-family:var(--pix)}
+.rwd-xp{font-size:22px;color:var(--xp);text-shadow:2px 2px 0 #0B3A55}
+.rwd-gold{font-size:18px;color:var(--gold);display:flex;align-items:center;gap:6px;text-shadow:2px 2px 0 #5E4700}
+.rwd-gold svg{width:20px;height:20px}
+.rwd-list{list-style:none;margin:10px 0 0;padding:0;text-align:left;font-size:16px}
+.rwd-list li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:2px solid rgba(142,155,232,.25)}
+.rwd-list b{color:var(--xp);white-space:nowrap}
+.rwd-note{color:var(--dim);margin:8px 0 0}
+.rwd-go{margin-top:16px;min-width:180px;font-size:18px}
+@media (prefers-reduced-motion:reduce){.rwd-coins{display:none}.rwd-box,.rwd-box canvas{animation:none}}
