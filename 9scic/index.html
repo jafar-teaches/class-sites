@@ -61,8 +61,9 @@ section.view.on{display:block}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .toggle{background:none;border:0;color:var(--hd);font:700 15px "Nunito Sans",sans-serif;cursor:pointer;padding:6px 0}
 :root[data-theme=dark] .toggle{color:var(--sun)}
-.units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media(max-width:900px){.units{grid-template-columns:minmax(0,1fr)}}
+.units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1100px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.units{grid-template-columns:minmax(0,1fr)}}
 .unit{border-top:8px solid var(--c)}
 .unit h3{font-size:22px;margin:4px 0 8px}
 .unit p{margin:0 0 10px}
@@ -237,12 +238,17 @@ let showPast=false;
 const renderWeeks=()=>{const wks=[...new Set(L.map(l=>l.wk))];const past=wks.filter(w=>L.filter(l=>l.wk===w).every(done));
 let h=past.length?'<button class="toggle" id="past">'+(showPast?'Hide past weeks':'Show past weeks ('+past.length+')')+'</button>':'';
 h+=wks.filter(w=>showPast||!past.includes(w)).map(w=>'<div class="wk"><h3>'+w+'</h3>'+L.filter(l=>l.wk===w).map(row).join('')+'</div>').join('');
-h+='<div class="wk"><h3>Term 1, 2027</h3><div class="card"><b>First lesson</b> Friday 29 January, P5 · 1:55 · D16. Our first unit and lessons will appear here.</div></div>';
+h+='<div class="wk"><h3>Term 1, 2027</h3><div class="card"><b>First lesson</b> Friday 29 January, P5 · 1:55 · D16. Our first unit and its lessons will appear here once the 2027 order is set.</div></div>';
 document.getElementById('weeks').innerHTML=h;const p=document.getElementById('past');if(p)p.onclick=()=>{showPast=!showPast;renderWeeks()}};
 renderWeeks();
 const UNITS=[['#0F7C86','Step-Up','Keeping cool without power','How can a clinic with no electricity keep vaccines cold? We use evaporation and heat transfer to test and design a cooler, and learn how SOLO and our class quest work.','Lessons on now'],
-['#E2553F','2027','Powering Victoria','The Latrobe Valley\'s coal power stations are closing. We follow electricity from magnets and generators to wind farms, solar panels and big batteries, then plan Gippsland\'s energy future.','Coming in 2027'],
-['#E0A400','2027','Life at Davis Station','How do people survive, talk and see in Antarctica? Heat transfer, waves, sound, light and the electromagnetic spectrum, all through life at an Australian research station.','Coming in 2027']];
+['#E2553F','2027','Atoms and reactions','What are atoms made of, why are some radioactive, and how do atoms rearrange in chemical reactions?','Coming in 2027'],
+['#E0A400','2027','Energy and electricity','Where does our electricity come from? Energy in systems, efficiency, magnets, generators, solar cells and the energy sources Australia is choosing.','Coming in 2027'],
+['#0F7C86','2027','Energy transfer','Heat, waves, sound, light and the electromagnetic spectrum: how energy moves from place to place.','Coming in 2027'],
+['#6B8E23','2027','Earth\'s systems','How carbon moves between the air, oceans, rocks and living things, and how people are changing the balance.','Coming in 2027'],
+['#C2477A','2027','Disease and immunity','How diseases spread, how the body fights back and how vaccines, medicine and public health keep us safe.','Coming in 2027'],
+['#2B7BB9','2027','Homeostasis','How your nervous and hormone systems keep your body steady when the world around you changes.','Coming in 2027'],
+['#8A5CC2','2027','Reproduction','How plants and animals reproduce, and why some species clone themselves while others need a partner.','Coming in 2027']];
 document.getElementById('unitlist').innerHTML=UNITS.map(u=>'<div class="card unit" style="--c:'+u[0]+'"><span class="lab">'+u[1]+'</span><h3>'+u[2]+'</h3><p>'+esc(u[3])+'</p><span class="pill '+(u[4]==='Lessons on now'?'prac':'tbc')+'">'+u[4]+'</span></div>').join('');
 document.getElementById('sololist').innerHTML=SOLOINFO.map(([k,t])=>'<div class="lv">'+SOLO[k][1]+'<span><em>'+SOLO[k][0]+'</em>'+t+'</span></div>').join('');
 const views=['today','lessons','units','solo','tt','lesson'];
