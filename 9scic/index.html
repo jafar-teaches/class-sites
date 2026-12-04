@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9SCIC Year 9 SEAL Science</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#F1FAFA;--card:#FFFFFF;--edge:#D6EEEF;--tx:#12343A;--mut:#4C6A70;--hd:#0F7C86;--hd2:#0B6871;--sun:#FFC53D;--suntx:#3B2A00;--coral:#E2553F;--q:#12343A;--qtx:#FFFFFF;--soft:#E3F4F5;color-scheme:light}
+:root[data-theme=dark]{--page:#0E2A30;--card:#13363D;--edge:#1F4B53;--tx:#E8F6F6;--mut:#A9C9CC;--coral:#FF8A75;--q:#0B2227;--soft:#173F46;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--page:#0E2A30;--card:#13363D;--edge:#1F4B53;--tx:#E8F6F6;--mut:#A9C9CC;--coral:#FF8A75;--q:#0B2227;--soft:#173F46;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--page);color:var(--tx);font:17px/1.6 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;letter-spacing:-.01em;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{background:var(--hd);color:#fff;position:relative;overflow:hidden}
+header .wrap{padding-top:26px;padding-bottom:22px;position:relative;z-index:1}
+header small{font-size:15px;opacity:.9}
+header h1{font-size:clamp(32px,4.4vw,48px);font-weight:700;margin:4px 0 16px;max-width:15ch}
+header svg.art{position:absolute;right:0;bottom:0;width:min(420px,48vw);height:190px;z-index:0}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button,nav a{font:700 15px "Nunito Sans",sans-serif;border:0;border-radius:99px;padding:8px 16px;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;text-decoration:none}
+nav button.on{background:var(--sun);color:var(--suntx)}
+nav button:focus-visible,nav a:focus-visible,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{padding-block:26px 48px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.lab{font-size:15px;color:var(--mut);font-weight:700}
+.when{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:15px;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.pill svg{width:16px;height:16px}
+.demo{background:#FFE58A;color:#5A4200}.prac{background:#BFEBC4;color:#14532D}.tbc{background:var(--soft);color:var(--mut)}
+.next h2{font-size:28px;margin:6px 0 8px}
+.kq{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0}
+.kq svg{width:24px;height:24px;flex:none;color:var(--coral)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:700 15px "Nunito Sans",sans-serif;border-radius:12px;padding:10px 16px;border:2px solid var(--hd);background:var(--hd);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.alt{background:transparent;color:var(--tx);border-color:var(--edge)}
+.quest{background:var(--q);color:var(--qtx);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.quest h3{font-size:22px}
+.quest p{margin:0;opacity:.9}
+.quest .btn{background:var(--sun);border-color:var(--sun);color:var(--suntx);align-self:flex-start}
+section.view{display:none}
+section.view.on{display:block}
+.wk{margin-top:22px}
+.wk h3{font-size:19px;margin-bottom:10px}
+.lrow{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--edge);margin-bottom:10px;cursor:pointer}
+.lrow:hover{border-color:var(--hd)}
+.lrow .d{font-weight:700;white-space:nowrap}
+.lrow .d span{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.lrow b{font-family:Outfit,sans-serif;font-size:18px;font-weight:500}
+.lrow .kqs{display:block;color:var(--mut);font-size:15px}
+.lrow.done{opacity:.6}
+@media(max-width:620px){.lrow{grid-template-columns:minmax(0,1fr)}.lrow .tags{justify-self:start}}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.toggle{background:none;border:0;color:var(--hd);font:700 15px "Nunito Sans",sans-serif;cursor:pointer;padding:6px 0}
+:root[data-theme=dark] .toggle{color:var(--sun)}
+.units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.units{grid-template-columns:minmax(0,1fr)}}
+.unit{border-top:8px solid var(--c)}
+.unit h3{font-size:22px;margin:4px 0 8px}
+.unit p{margin:0 0 10px}
+.solo{display:grid;gap:12px}
+.lv{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center}
+.lv svg{width:52px;height:34px;color:var(--coral)}
+.lv em{font-style:normal;font-weight:700;display:block;color:var(--coral);font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--edge);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-family:Outfit,sans-serif;font-weight:500}
+.lesson{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.side{position:sticky;top:12px;display:flex;flex-direction:column;gap:8px}
+@media(max-width:820px){.side{position:static;flex-direction:row;flex-wrap:wrap}}
+.side button{text-align:left;font:700 15px "Nunito Sans",sans-serif;padding:10px 14px;border-radius:12px;border:1px solid var(--edge);background:var(--card);color:var(--tx);cursor:pointer}
+.side button.on{background:var(--hd);border-color:var(--hd);color:#fff}
+.side button span{display:block;font-weight:400;font-size:13px;opacity:.85}
+.prog{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:14px 0}
+@media(max-width:700px){.lhead{grid-template-columns:minmax(0,1fr)}}
+.lhead h4{font-size:16px;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.lhead h4 svg{width:22px;height:22px;color:var(--coral)}
+ol.steps{margin:0;padding-left:22px}
+.part{display:none}.part.on{display:block}
+.part h3{font-size:24px;margin-bottom:8px}
+.step{background:var(--soft);border-radius:14px;padding:14px 16px;margin:12px 0}
+.step h4{font-size:17px;margin-bottom:4px}
+.fig{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:10px;margin:12px 0}
+.fig svg{width:100%;height:auto;display:block;max-height:280px}
+details{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:700}
+.more{border:2px dashed var(--edge);border-radius:14px;padding:12px 16px;margin-top:16px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 3px}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.board{position:fixed;inset:0;background:var(--hd);color:#fff;z-index:20;display:none;padding:min(5vh,48px) max(5vw,24px);overflow:auto}
+.board.on{display:block}
+.board h2{font-size:clamp(30px,4vw,54px);margin-bottom:22px}
+.board .row{display:flex;gap:16px;align-items:flex-start;font-size:clamp(19px,2.2vw,28px);margin:14px 0}
+.board .row svg{width:clamp(30px,3vw,44px);height:clamp(30px,3vw,44px);flex:none;color:var(--sun)}
+.board ol{margin:4px 0 0;padding-left:1.2em}
+.board .x{position:absolute;top:16px;right:20px;background:var(--sun);color:var(--suntx);border:0;border-radius:99px;padding:8px 16px;font:700 16px "Nunito Sans",sans-serif;cursor:pointer}
+footer{color:var(--mut);font-size:14px;padding-bottom:30px}
+</style>
+</head>
+<body>
+<header>
+<svg class="art" viewBox="0 0 420 190" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><circle cx="300" cy="78" r="38" fill="#FFC53D"/><g stroke="#FFC53D" stroke-width="6" stroke-linecap="round"><path d="M300 16v12M300 128v12M238 78h12M350 78h12M256 34l8 8M336 114l8 8M344 34l-8 8M256 122l8-8"/></g><path d="M0 150 Q70 128 140 146 T280 140 T420 138V190H0Z" fill="#0B6871"/><path d="M0 168 Q90 150 180 166 T420 160V190H0Z" fill="#095961"/></svg>
+<div class="wrap">
+<small>9SCIC · Year 9 SEAL Science · Mr M</small>
+<h1>Year 9 SEAL Science</h1>
+<nav id="nav"><button data-v="today" class="on">Today</button><button data-v="lessons">Lessons</button><button data-v="units">Units</button><button data-v="solo">How we use SOLO</button><button data-v="tt">Timetable</button><a href="quest/">Quest</a></nav>
+</div>
+</header>
+<main class="wrap">
+<section class="view on" id="v-today">
+<div class="grid2">
+<div class="card next" id="nextcard"></div>
+<div class="quest"><div><span class="lab" style="color:#BFE6E8">9SCIC Quest</span><h3>Earn XP, gear up, beat the boss</h3><p>Use your hero code to sign in. Quests and quizzes earn XP and gold. The whole class fights the boss together.</p></div><a class="btn" href="quest/">Open the Quest</a></div>
+</div>
+<div class="wk"><h3>Coming up</h3><div id="soon"></div></div>
+</section>
+<section class="view" id="v-lessons"><div id="weeks"></div></section>
+<section class="view" id="v-units"><div class="units" id="unitlist"></div></section>
+<section class="view" id="v-solo">
+<div class="grid2">
+<div class="card"><h2 style="font-size:26px;margin-bottom:8px">How we use SOLO</h2>
+<p>SOLO describes how your understanding grows. First you know one idea. Then you know several. Then you can link them together and explain. Finally you can use what you know somewhere new.</p>
+<p>Every lesson has four "I can" statements, one at each level. The questions in each lesson climb the same levels, so you can see where you are and what the next step looks like. Everyone aims for relational. Extended abstract is where you stretch.</p>
+<p><b>The quick test for relational:</b> does your answer use a linking word like <i>because</i>, <i>so</i> or <i>which means</i> to join a cause to its effect?</p></div>
+<div class="card solo" id="sololist"></div>
+</div>
+</section>
+<section class="view" id="v-tt">
+<div class="card"><h2 style="font-size:26px;margin-bottom:6px">Our timetable</h2>
+<p class="lab" style="margin:0 0 10px">Step-Up, Week 10</p>
+<div class="scroll"><table><tr><th>Day</th><th>Period</th><th>Room</th></tr><tr><td>Monday 7 December</td><td>P1 · 8:51</td><td>D18</td></tr><tr><td>Tuesday 8 December</td><td>P3 · 11:21</td><td>D18</td></tr><tr><td>Wednesday 9 December</td><td>P2 · 9:51</td><td>D18</td></tr></table></div>
+<p class="lab" style="margin:18px 0 10px">From Friday 29 January 2027 (first lesson Friday 29 January, P5 · 1:55 · D16)</p>
+<div class="scroll"><table><tr><th>Week</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Friday</th></tr>
+<tr><td>A week</td><td>P1 · 8:51 · room to come</td><td>P3 · 11:21 · D20</td><td>P2 · 9:51 · D16</td><td>P5 · 1:55 · D16</td></tr>
+<tr><td>B week</td><td>P1 · 8:51 · D20</td><td>none</td><td>P1 · 8:51 · D20, then P2 · 9:51 · D16</td><td>none</td></tr></table></div>
+</div>
+</section>
+<section class="view" id="v-lesson"></section>
+</main>
+<footer class="wrap">9SCIC · Year 9 SEAL Science</footer>
+<div class="board" id="board" role="dialog" aria-label="Show on the board"></div>
+<script>
+{
+const ICON={
+eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+gog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 10c0-2 2-3 4-3h12c2 0 4 1 4 3v3c0 2-1.5 3.5-3.5 3.5-2 0-3-2-4.5-2h-4c-1.5 0-2.5 2-4.5 2C3.5 16.5 2 15 2 13z"/><path d="M2 10h20"/></svg>',
+target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.2 9.2a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.6V14"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg>',
+list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/><circle cx="4" cy="18" r="1.4" fill="currentColor"/></svg>',
+board:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20l4-4 4 4"/></svg>'};
+const SOLO={
+uni:['Unistructural','<svg viewBox="0 0 40 28"><circle cx="20" cy="14" r="5" fill="currentColor"/></svg>'],
+multi:['Multistructural','<svg viewBox="0 0 40 28"><g fill="currentColor"><circle cx="8" cy="14" r="4.5"/><circle cx="20" cy="14" r="4.5"/><circle cx="32" cy="14" r="4.5"/></g></svg>'],
+rel:['Relational','<svg viewBox="0 0 40 28"><path d="M8 14H32" stroke="currentColor" stroke-width="2.5"/><g fill="currentColor"><circle cx="8" cy="14" r="4.5"/><circle cx="20" cy="14" r="4.5"/><circle cx="32" cy="14" r="4.5"/></g></svg>'],
+ext:['Extended abstract','<svg viewBox="0 0 40 28"><path d="M6 18H26M26 18L36 6" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M31 5h6v6" stroke="currentColor" stroke-width="2.5" fill="none"/><g fill="currentColor"><circle cx="6" cy="18" r="4"/><circle cx="16" cy="18" r="4"/><circle cx="26" cy="18" r="4"/></g></svg>']};
+const SOLOINFO=[['uni','I can name or define one idea.'],['multi','I can describe several ideas, one by one.'],['rel','I can link ideas and explain why something happens.'],['ext','I can use the linked ideas somewhere new: predict, design or judge.']];
+const FRAC=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+const POT='<svg viewBox="0 0 360 220" role="img" aria-label="Cross-section of a clay pot cooler"><path d="M60 40h240l-24 160H84z" fill="#E7A974" stroke="#9A5B2E" stroke-width="3"/><path d="M80 52h200l-20 136H100z" fill="#D9C08F"/><path d="M110 64h140l-14 112H124z" fill="#E7A974" stroke="#9A5B2E" stroke-width="3"/><path d="M124 76h112l-11 90H135z" fill="#F7F1E4"/><circle cx="160" cy="130" r="14" fill="#E2553F"/><circle cx="196" cy="140" r="12" fill="#FFC53D"/><rect x="172" y="104" width="16" height="30" rx="4" fill="#7FD3D9"/><g stroke="#0F7C86" stroke-width="3" fill="none" stroke-linecap="round"><path d="M44 100q-14-10 0-22M28 120q-14-10 0-22M316 100q14-10 0-22M332 120q14-10 0-22"/></g><text x="180" y="30" text-anchor="middle" font-size="14" fill="currentColor">Water vapour leaves through the outer pot</text><text x="180" y="214" text-anchor="middle" font-size="14" fill="currentColor">Wet sand sits between the two pots</text></svg>';
+const L=[
+{id:'l1',code:'L1',d:'2026-12-07',p:'P1',t:'8:51',r:'D18',wk:'Step-Up · Week 10',title:'Welcome to Year 9 SEAL: SOLO and the class quest',demo:true,prac:false,
+li:'To understand how SOLO describes a growing understanding, and how our class works this year.',
+kq:'Where does the water go when a wet patch dries?',
+tyw:['Watch the disappearing water demo and make a prediction.','Learn the four SOLO levels and sort answers into them.','Make your hero for the class quest.'],
+can:['I can name the four SOLO levels.','I can describe what each level looks like in an answer.','I can explain the demo at the relational level, using a linking word.','I can write an extended abstract answer that uses the demo to explain something new.'],
+parts:[
+['Start',8,'<h3>The disappearing water</h3><p>Your teacher wets one patch of the whiteboard and leaves a dry patch beside it. A thermometer has a wet tissue wrapped around its bulb.</p><div class="step"><h4>Predict</h4><p>In your book, write what you think will happen to the wet patch over the next few minutes, and what you think will happen to the reading on the thermometer with the wet tissue. Give a reason for each prediction.</p></div><p>Keep your prediction. You will come back to it at the end of the lesson.</p>'],
+['Learn',15,'<h3>Four levels of understanding</h3><div class="step"><h4>1. One idea</h4><p><b>Unistructural.</b> You know one relevant fact. "The water evaporates."</p></div><div class="step"><h4>2. Several ideas</h4><p><b>Multistructural.</b> You know several facts, but they sit side by side. "The water evaporates, the patch gets smaller and the thermometer goes down."</p></div><div class="step"><h4>3. Ideas linked</h4><p><b>Relational.</b> You join the facts with cause and effect. Linking words like <i>because</i>, <i>so</i> and <i>which means</i> are the clue.</p></div><div class="step"><h4>4. Ideas used somewhere new</h4><p><b>Extended abstract.</b> You take the linked idea and use it to explain, predict or design something you have not been taught directly.</p></div>'],
+['Do',15,'<h3>SOLO sort</h3><p>Your teacher will give your group a set of answers about the demo. Sort them into the four levels. Be ready to say what turns one level into the next.</p><div class="step"><h4>Then write your own</h4><p>Now that you have seen the demo, write one answer about it at each SOLO level, in your book. Label each one with its level.</p></div><div class="more"><b>Finished?</b> Write an extended abstract answer about why you feel cold when you step out of a swimming pool on a windy day.</div>'],
+['Quest',17,'<h3>Make your hero</h3><ol><li>Take your hero code slip. Keep it safe: it is how you sign in all year.</li><li>Open the <a href="quest/">9SCIC Quest</a> and type in your code.</li><li>Choose your hero class, name and look.</li><li>Read the quest list so you know how XP and gold are earned.</li></ol>'],
+['Check',5,'<h3>Exit question</h3><p>Look back at your prediction. Write one relational sentence that explains what happened to the wet tissue thermometer. Underline your linking word.</p>']]},
+{id:'l2',code:'L2',d:'2026-12-08',p:'P3',t:'11:21',r:'D18',wk:'Step-Up · Week 10',title:'Why does a wet cloth feel cold?',demo:true,prac:false,
+li:'To understand that evaporation takes energy from its surroundings, which is why it cools things down.',
+kq:'How can water keep vaccines cold with no electricity?',
+tyw:['Predict and watch the wet bulb, dry bulb demo.','Use the particle model to explain why evaporation cools.','Plan tomorrow\'s practical with your group.'],
+can:['I can define evaporation.','I can describe three things that make evaporation faster.','I can explain why evaporation cools, using particles and energy.','I can predict how well a clay-pot cooler would work in a humid town and justify it.'],
+parts:[
+['Start',8,'<h3>The vaccine problem</h3><p>Most vaccines must be kept between 2 °C and 8 °C. If they get warmer, they stop working. Many remote clinics have no reliable electricity for a fridge.</p><div class="step"><h4>Predict</h4><p>Your teacher has two thermometers side by side. One has a wet cotton sleeve on its bulb. After a minute, a fan is switched on. Predict what each thermometer will do, before and after the fan.</p></div>'],
+['Learn',20,'<h3>Why evaporation cools</h3><div class="step"><h4>1. Particles move at different speeds</h4><p>In a liquid, some particles move fast and some move slowly. The temperature tells us their average energy.</p></div><div class="step"><h4>2. The fastest particles escape</h4><p>At the surface, the fastest particles have enough energy to break away and become a gas. This is evaporation. It happens at any temperature, not just at boiling point.</p></div><div class="step"><h4>3. The liquid left behind is colder</h4><p>The particles that escape take their energy with them, so the average energy of the particles left behind drops. The liquid is now colder, so it takes energy from whatever it is touching.</p></div><div class="step"><h4>4. Speeding it up</h4><p>Evaporation is faster when air moves over the surface, when the air is dry, when there is more surface, and when it is warmer.</p></div><div class="fig">'+POT+'</div><p>A <b>zeer pot</b> uses this idea. Water evaporates from the wet sand through the outer clay pot, so energy is taken from the inner pot and the food or medicine inside stays cool.</p>'],
+['Do',20,'<h3>Plan the practical</h3><p>Tomorrow you will test a wet-cloth cooler: a tube of water wrapped in a wet cloth. Your group will change one thing.</p><div class="step"><h4>Choose your variable</h4><p>Wet cloth or dry cloth, the number of cloth layers, or a fan or no fan.</p></div><div class="step"><h4>In your book</h4><p>Write what you will change, what you will measure and three things you will keep the same. Then write a prediction with a reason.</p></div><details><summary>Hint: what to measure</summary><p>Measure the temperature of the water every minute for 10 minutes. The temperature drop is the starting temperature take away the final temperature.</p></details>'],
+['Check',7,'<h3>Exit question</h3><p>Answer at the highest SOLO level you can: why would a zeer pot work better in Alice Springs than in Darwin in the wet season?</p>']]},
+{id:'l3',code:'L3',d:'2026-12-09',p:'P2',t:'9:51',r:'D18',wk:'Step-Up · Week 10',title:'Prac: The wet-cloth cooler',demo:false,prac:true,
+li:'To understand how a fair test shows the effect of one variable.',
+kq:'Which change makes the wet-cloth cooler cool the most?',
+aim:'To find out how one factor changes how much a wet-cloth cooler cools a tube of water.',
+tyw:['Set up your cooler and a dry-cloth control.','Record the temperature every minute for 10 minutes.','Work out the temperature drop for each tube.'],
+can:['I can identify my independent and dependent variables.','I can describe how I kept the test fair.','I can explain my results using evaporation.','I can suggest how to improve the method and justify the change.'],
+parts:[
+['Start',5,'<h3>Aim</h3><p>To find out how one factor changes how much a wet-cloth cooler cools a tube of water.</p><p>Check your plan from yesterday. Everyone in your group should know what you are changing, measuring and keeping the same.</p>'],
+['Method',8,'<h3>Method</h3><ol><li>Fill two boiling tubes with the same volume of room-temperature water.</li><li>Put a thermometer in each tube and clamp the tubes in the stand.</li><li>Wrap the test tube in your cloth set-up. Wrap the control tube in one layer of dry cloth.</li><li>Read both thermometers at eye level and record the starting temperatures.</li><li>Record both temperatures every minute for 10 minutes.</li></ol><div class="step"><h4>Safety</h4><p>Thermometers are glass: don\'t stir with them and lay them flat when not in use. Wipe up spills straight away. Keep the fan cord clear of the water.</p></div>'],
+['Practical',35,'<h3>Results</h3><p>Draw this table in your book before you start.</p><div class="scroll"><table><tr><th>Time (min)</th><th>Test tube temperature (°C)</th><th>Control tube temperature (°C)</th></tr><tr><td>0</td><td></td><td></td></tr><tr><td>1</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>10</td><td></td><td></td></tr></table></div><p>If you finish early, repeat the test or share results with a group that tested the same variable.</p>'],
+['Analyse',7,'<h3>Temperature drop</h3><p>For each tube, temperature drop = starting temperature − final temperature. Write both in your book and compare them.</p>'],
+['Check',5,'<h3>One relational sentence</h3><p>Write one sentence that says what you changed, what happened to the temperature drop, and why, using evaporation.</p>']]},
+{id:'l4',code:'L4',d:'',p:'',t:'',r:'',wk:'Step-Up · Week 11',title:'From data to design',demo:false,prac:false,
+li:'To understand how a graph turns results into a pattern and an explanation.',
+kq:'What does our data say about how to build a better cooler?',
+tyw:['Graph your cooling results.','Describe the pattern and spot any anomalies.','Write a conclusion at each SOLO level.'],
+can:['I can identify the trend in my graph.','I can describe the pattern, including where the graph is steepest.','I can explain the pattern using evaporation and energy.','I can use the data to recommend a better cooler design and justify it.'],
+parts:[
+['Graph',20,'<h3>Draw the cooling graph</h3><ol><li>Time (min) goes on the horizontal axis. Temperature (°C) goes on the vertical axis.</li><li>Plot both tubes on the same axes with a key.</li><li>Join the points with a smooth line of best fit.</li><li>Circle any point that does not fit the pattern.</li></ol>'],
+['Pattern',15,'<h3>Describe the pattern</h3><p>Describe what happens to each line. Where does the temperature fall fastest? Does it level off? How do the two lines compare?</p><details><summary>Hint: an anomaly</summary><p>An anomaly is a result that does not fit the pattern. Don\'t rub it out. Circle it and suggest a reason, such as a thermometer read from an angle.</p></details>'],
+['Conclude',20,'<h3>Conclusion</h3><p>Write your conclusion four times, one at each SOLO level. The relational one must answer the aim and explain the result using evaporation.</p>'],
+['Check',5,'<h3>Peer check</h3><p>Swap books with a partner. Label which level each of their conclusions reaches, and tell them one way to lift it a level.</p>']]},
+{id:'l5',code:'L5',d:'',p:'',t:'',r:'',wk:'Step-Up · Week 11',title:'Cooler pitch and quest boss quiz',demo:false,prac:false,
+li:'To understand how a scientific idea changes when the conditions change.',
+kq:'Would your cooler work in Darwin in the wet season?',
+tyw:['Choose a town: Darwin or Alice Springs.','Design and justify a cooler for that town.','Take on the boss quiz in the quest.'],
+can:['I can name one feature of a good cooler.','I can describe how my design works.','I can explain each design feature using evaporation.','I can justify my design for my town\'s climate and compare it with the other town.'],
+parts:[
+['Pitch',35,'<h3>Design a cooler</h3><p>A clinic needs a cooler for vaccines. Choose Darwin in the wet season (hot and very humid) or Alice Springs in summer (hot and very dry).</p><div class="step"><h4>On one page</h4><p>Draw your design with labels. For each feature, write one sentence that links it to evaporation. Finish with a judgement: how well will it work in your town, and why?</p></div><div class="more"><b>Finished?</b> Explain why humid days feel hotter than dry days at the same temperature.</div>'],
+['Share',10,'<h3>Share</h3><p>Pair up with someone who chose the other town. Compare your designs and decide whose would work better, and why.</p>'],
+['Quest',15,'<h3>Boss quiz</h3><p>Open the <a href="quest/">9SCIC Quest</a>. The boss quiz is one attempt only, so read each question carefully.</p>']]}];
+const NOW=new Date();
+const todayISO=NOW.getFullYear()+'-'+String(NOW.getMonth()+1).padStart(2,'0')+'-'+String(NOW.getDate()).padStart(2,'0');
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmt=d=>{if(!d)return'Time to come';const [y,m,dd]=d.split('-').map(Number);const x=new Date(y,m-1,dd);return DAYS[x.getDay()].slice(0,3)+' '+dd+' '+MON[m-1].slice(0,3)};
+const slot=l=>l.d?l.p+' · '+l.t+' · '+l.r:'Week 11';
+const done=l=>l.d&&l.d<todayISO;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tags=l=>(l.demo?'<span class="pill demo">'+ICON.eye+'Demo</span>':'')+(l.prac?'<span class="pill prac">'+ICON.gog+'Practical</span>':'')+(l.d?'':'<span class="pill tbc">Time to come</span>');
+const row=l=>'<div class="lrow'+(done(l)?' done':'')+'" data-l="'+l.id+'" tabindex="0"><div class="d">'+fmt(l.d)+'<span>'+slot(l)+'</span></div><div><b>'+esc(l.code+' '+l.title)+'</b><span class="kqs">'+esc(l.kq)+'</span></div><div class="tags">'+tags(l)+'</div></div>';
+const nxt=L.find(l=>!done(l))||L[L.length-1];
+document.getElementById('nextcard').innerHTML='<span class="lab">'+(nxt.d===todayISO?'Today':'Next lesson')+'</span><div class="when"><span>'+fmt(nxt.d)+' · '+slot(nxt)+'</span>'+tags(nxt)+'</div><h2>'+esc(nxt.title)+'</h2><p style="margin:0">'+esc(nxt.li)+'</p><p class="kq">'+ICON.q+'<span><b>Key question</b> '+esc(nxt.kq)+'</span></p><div class="btns"><a class="btn" href="#'+nxt.id+'">Open the lesson</a><button class="btn alt" data-board="'+nxt.id+'">'+ICON.board.replace('<svg','<svg width="18" height="18"')+'Show on the board</button></div>';
+document.getElementById('soon').innerHTML=L.filter(l=>!done(l)&&l!==nxt).slice(0,3).map(row).join('')||'<p class="lab">Nothing else this term. See you in 2027.</p>';
+let showPast=false;
+const renderWeeks=()=>{const wks=[...new Set(L.map(l=>l.wk))];const past=wks.filter(w=>L.filter(l=>l.wk===w).every(done));
+let h=past.length?'<button class="toggle" id="past">'+(showPast?'Hide past weeks':'Show past weeks ('+past.length+')')+'</button>':'';
+h+=wks.filter(w=>showPast||!past.includes(w)).map(w=>'<div class="wk"><h3>'+w+'</h3>'+L.filter(l=>l.wk===w).map(row).join('')+'</div>').join('');
+h+='<div class="wk"><h3>Term 1, 2027</h3><div class="card"><b>First lesson</b> Friday 29 January, P5 · 1:55 · D16. Our first unit and lessons will appear here.</div></div>';
+document.getElementById('weeks').innerHTML=h;const p=document.getElementById('past');if(p)p.onclick=()=>{showPast=!showPast;renderWeeks()}};
+renderWeeks();
+const UNITS=[['#0F7C86','Step-Up','Keeping cool without power','How can a clinic with no electricity keep vaccines cold? We use evaporation and heat transfer to test and design a cooler, and learn how SOLO and our class quest work.','Lessons on now'],
+['#E2553F','2027','Powering Victoria','The Latrobe Valley\'s coal power stations are closing. We follow electricity from magnets and generators to wind farms, solar panels and big batteries, then plan Gippsland\'s energy future.','Coming in 2027'],
+['#E0A400','2027','Life at Davis Station','How do people survive, talk and see in Antarctica? Heat transfer, waves, sound, light and the electromagnetic spectrum, all through life at an Australian research station.','Coming in 2027']];
+document.getElementById('unitlist').innerHTML=UNITS.map(u=>'<div class="card unit" style="--c:'+u[0]+'"><span class="lab">'+u[1]+'</span><h3>'+u[2]+'</h3><p>'+esc(u[3])+'</p><span class="pill '+(u[4]==='Lessons on now'?'prac':'tbc')+'">'+u[4]+'</span></div>').join('');
+document.getElementById('sololist').innerHTML=SOLOINFO.map(([k,t])=>'<div class="lv">'+SOLO[k][1]+'<span><em>'+SOLO[k][0]+'</em>'+t+'</span></div>').join('');
+const views=['today','lessons','units','solo','tt','lesson'];
+const show=v=>{views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0)};
+let cur=null,pi=0;
+const drawPart=()=>{const l=cur;document.querySelectorAll('.side button').forEach((b,i)=>b.classList.toggle('on',i===pi));document.querySelectorAll('.part').forEach((p,i)=>p.classList.toggle('on',i===pi));
+const tot=l.parts.reduce((a,p)=>a+p[1],0),left=l.parts.slice(pi).reduce((a,p)=>a+p[1],0);document.getElementById('bar').style.width=Math.round(100*(tot-left)/tot)+'%';document.getElementById('togo').textContent=left+' minutes to go'};
+const openLesson=id=>{const l=L.find(x=>x.id===id);if(!l)return;cur=l;pi=0;
+const can=['uni','multi','rel','ext'].map((k,i)=>'<div class="lv">'+SOLO[k][1]+'<span><em>'+SOLO[k][0]+'</em>'+esc(l.can[i])+'</span></div>').join('');
+document.getElementById('v-lesson').innerHTML='<a href="#lessons" class="toggle">← All lessons</a><div class="when" style="margin-top:6px"><span>'+fmt(l.d)+' · '+slot(l)+'</span>'+tags(l)+'</div><h2 style="font-size:clamp(28px,3.4vw,40px);margin:6px 0 4px">'+esc(l.code+' '+l.title)+'</h2>'+
+'<div class="lhead"><div class="card"><h4>'+ICON.target+'Learning intention</h4><p style="margin:0">'+esc(l.li)+'</p>'+(l.aim?'<p style="margin:8px 0 0"><b>Aim</b> '+esc(l.aim)+'</p>':'')+'</div><div class="card"><h4>'+ICON.list+'Today you will</h4><ol class="steps">'+l.tyw.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></div></div>'+
+'<p class="kq">'+ICON.q+'<span><b>Key question</b> '+esc(l.kq)+'</span></p>'+
+'<div class="card" style="margin-top:14px"><h4 style="font-size:16px;margin-bottom:10px">I can…</h4><div class="solo">'+can+'</div></div><div class="btns" style="margin:14px 0 18px"><button class="btn alt" data-board="'+l.id+'">'+ICON.board.replace('<svg','<svg width="18" height="18"')+'Show on the board</button></div>'+
+'<div class="lesson"><div class="side">'+l.parts.map((p,i)=>'<button data-p="'+i+'">'+p[0]+'<span>'+p[1]+' min</span></button>').join('')+'<div><div class="prog"><i id="bar"></i></div><span class="lab" id="togo"></span></div></div><div class="card">'+
+l.parts.map((p,i)=>'<div class="part">'+p[2]+'<div class="btns">'+(i<l.parts.length-1?'<button class="btn" data-n="1">I have finished</button>':'')+'</div></div>').join('')+
+'</div></div>';
+show('lesson');drawPart()};
+const board=id=>{const l=L.find(x=>x.id===id);const b=document.getElementById('board');
+b.innerHTML='<button class="x" id="bx">Close</button><h2>'+esc(l.code+' '+l.title)+'</h2><div class="row">'+ICON.target+'<span>'+esc(l.li)+'</span></div><div class="row">'+ICON.q+'<span>'+esc(l.kq)+'</span></div><div class="row">'+ICON.list+'<span>Today you will<ol>'+l.tyw.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></span></div>';
+b.classList.add('on');document.getElementById('bx').onclick=()=>b.classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('board').classList.remove('on')});
+document.body.addEventListener('click',e=>{const t=e.target.closest('[data-v],[data-l],[data-board],[data-p],[data-n]');if(!t)return;
+if(t.dataset.v){location.hash=t.dataset.v==='today'?'':t.dataset.v;if(t.dataset.v==='today')show('today')}
+else if(t.dataset.l)location.hash=t.dataset.l;
+else if(t.dataset.board)board(t.dataset.board);
+else if(t.dataset.p){pi=+t.dataset.p;drawPart()}
+else if(t.dataset.n){pi=Math.min(pi+1,cur.parts.length-1);drawPart();window.scrollTo(0,0)}});
+document.body.addEventListener('keydown',e=>{const t=e.target.closest('[data-l]');if(t&&e.key==='Enter')location.hash=t.dataset.l});
+const route=()=>{const h=location.hash.slice(1);if(L.some(l=>l.id===h))openLesson(h);else if(views.includes(h))show(h);else show('today')};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
